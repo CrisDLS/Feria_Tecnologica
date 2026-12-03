@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feria Tecnológica Universitaria — Registro de Participantes</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Encabezado Oficial del Evento -->
+  <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-xs font-semibold tracking-wide mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Portal Oficial del Evento · Módulo de Acreditación
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Feria Tecnológica Universitaria
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1">
+            Registro y control de participación de alumnos
+          </p>
+        </div>
+
+        <!-- Tarjetas de Resumen Rápido -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 shrink-0">
+          <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl px-3.5 py-3 text-center">
+            <div class="text-[11px] sm:text-xs font-medium text-slate-300">Total inscritos</div>
+            <div id="stat-total" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div class="bg-emerald-500/15 backdrop-blur-xs border border-emerald-400/30 rounded-2xl px-3.5 py-3 text-center">
+            <div class="text-[11px] sm:text-xs font-medium text-emerald-200">Activos</div>
+            <div id="stat-activos" class="text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-500/15 backdrop-blur-xs border border-rose-400/30 rounded-2xl px-3.5 py-3 text-center">
+            <div class="text-[11px] sm:text-xs font-medium text-rose-200">Bajas</div>
+            <div id="stat-bajas" class="text-xl sm:text-2xl font-extrabold text-rose-300 mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación Flotante -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Contenido Principal Responsivo -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+      <!-- =================================================================== -->
+      <!-- COLUMNA IZQUIERDA: FORMULARIO DE INSCRIPCIÓN DE ALUMNOS             -->
+      <!-- =================================================================== -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Inscribir Nuevo Participante</h2>
+            <p class="text-xs text-slate-500">Completa los datos académicos del alumno</p>
+          </div>
+        </div>
+
+        <form id="form-registro" class="p-5 sm:p-6 space-y-4" novalidate>
+          <!-- Matrícula -->
+          <div>
+            <label for="input-matricula" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Matrícula del alumno <span class="text-rose-600">*</span>
+            </label>
+            <input id="input-matricula" type="text" maxlength="9" autocomplete="off" inputmode="text"
+              placeholder="Ej. 20250115"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-base sm:text-sm font-semibold text-slate-900 uppercase tracking-wider focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none transition-all" />
+            <p class="text-xs text-slate-500 mt-1.5">
+              Prueba rápida:
+              <button type="button" onclick="fillDemoMatricula('20250101')" class="underline font-medium text-teal-700 hover:text-teal-900 py-0.5">20250101 (inscrito)</button> ·
+              <button type="button" onclick="fillDemoMatricula('20250104')" class="underline font-medium text-rose-700 hover:text-rose-900 py-0.5">20250104 (baja)</button>
+            </p>
+          </div>
+
+          <!-- Mensaje de Validación en Tiempo Real -->
+          <div id="matricula-alert-box" class="hidden rounded-xl p-3.5 border text-xs sm:text-sm leading-relaxed transition-all"></div>
+
+          <!-- Nombre Completo -->
+          <div>
+            <label for="input-nombre" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Nombre completo <span class="text-rose-600">*</span>
+            </label>
+            <input id="input-nombre" type="text" maxlength="120"
+              placeholder="Nombre(s) y apellidos"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-base sm:text-sm text-slate-900 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none transition-all" />
+          </div>
+
+          <!-- Semestre y Grupo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-semestre" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Semestre <span class="text-rose-600">*</span>
+              </label>
+              <select id="input-semestre"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-base sm:text-sm text-slate-900 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none transition-all">
+                <option value="">Selecciona...</option>
+                <option value="1">1° Semestre</option>
+                <option value="2">2° Semestre</option>
+                <option value="3">3° Semestre</option>
+                <option value="4">4° Semestre</option>
+                <option value="5">5° Semestre</option>
+                <option value="6">6° Semestre</option>
+                <option value="7">7° Semestre</option>
+                <option value="8">8° Semestre</option>
+                <option value="9">9° Semestre</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="input-grupo" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Grupo <span class="text-rose-600">*</span>
+              </label>
+              <input id="input-grupo" type="text" maxlength="10"
+                placeholder="Ej. 301 o A"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-base sm:text-sm font-semibold text-slate-900 uppercase focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none transition-all" />
+            </div>
+          </div>
+
+          <!-- Botón Principal -->
+          <div class="pt-2">
+            <button id="btn-registrar" type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-[0.99] disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-semibold text-base sm:text-sm px-5 py-3.5 shadow-sm transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span id="btn-registrar-text">Confirmar Inscripción</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- COLUMNA DERECHA: DIRECTORIO Y CONTROL DE PARTICIPANTES              -->
+      <!-- =================================================================== -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-800 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Participantes Registrados</h2>
+              <p class="text-xs text-slate-500">Consulta instantánea y gestión de asistencia</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="resetDemoData()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors"
+            title="Restaurar lista inicial de ejemplo">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Reiniciar ejemplo</span>
+          </button>
+        </div>
+
+        <!-- Barra de Búsqueda y Filtros Píldora -->
+        <div class="p-4 sm:p-5 border-b border-slate-200/80 space-y-3 bg-white">
+          <div class="relative">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="search-directory" type="text" placeholder="Buscar por matrícula, nombre o grupo..."
+              class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-base sm:text-sm text-slate-900 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none transition-all" />
+          </div>
+
+          <!-- Filtros Rápidos tipo Píldora -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 w-full sm:w-auto">
+              <button type="button" data-filter="TODOS" onclick="setStatusFilter('TODOS')"
+                class="filter-pill flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all">
+                Todos
+              </button>
+              <button type="button" data-filter="ACTIVO" onclick="setStatusFilter('ACTIVO')"
+                class="filter-pill flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                Activos
+              </button>
+              <button type="button" data-filter="BAJA_DEFINITIVA" onclick="setStatusFilter('BAJA_DEFINITIVA')"
+                class="filter-pill flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                Dados de Baja
+              </button>
+            </div>
+            <span id="directory-count" class="text-xs font-medium text-slate-500">Mostrando 0 alumnos</span>
+          </div>
+        </div>
+
+        <!-- VISTA MÓVIL: Lista de Tarjetas Táctiles (sin scroll horizontal) -->
+        <div id="mobile-cards-list" class="md:hidden divide-y divide-slate-100">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- VISTA ESCRITORIO: Tabla Limpia -->
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold text-slate-500">
+                <th class="py-3.5 px-5">Alumno</th>
+                <th class="py-3.5 px-4">Información Académica</th>
+                <th class="py-3.5 px-4">Estado</th>
+                <th class="py-3.5 px-5 text-right">Gestión</th>
+              </tr>
+            </thead>
+            <tbody id="desktop-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Renderizado dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Nota informativa al pie -->
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200/80 text-xs text-slate-500">
+          Los alumnos dados de baja conservan su historial pero no pueden volver a inscribirse en esta edición.
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIRMACIÓN PARA DAR DE BAJA                                -->
+  <!-- ===================================================================== -->
+  <div id="modal-baja" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-baja-title">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-6 pt-6 pb-4 flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 id="modal-baja-title" class="text-lg font-bold text-slate-900">¿Confirmar retiro del evento?</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Esta acción no se puede deshacer</p>
+        </div>
+      </div>
+
+      <div class="px-6 pb-6 space-y-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <div id="modal-baja-nombre" class="text-sm font-bold text-slate-900">—</div>
+          <div id="modal-baja-meta" class="text-xs text-slate-600 mt-1">—</div>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Si el alumno se retira de la feria tecnológica, su <strong>baja será definitiva</strong> y no podrá volver a registrarse ni participar en ningún proyecto.
+        </p>
+
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeBajaModal()"
+            class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
+            Cancelar
+          </button>
+          <button type="button" id="btn-confirmar-baja"
+            class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            Sí, dar de baja definitiva
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de Página -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <span>Feria Tecnológica Universitaria · Sistema de Registro de Participantes</span>
+      <span>Coordinación Académica y Comité Organizador</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS INICIALES DE EJEMPLO (7 ALUMNOS UNIVERSITARIOS REALISTAS)
+    // =========================================================================
+    const INITIAL_DATA = [
+      { matricula: '20250101', nombre: 'Ana Sofía Martínez López', semestre: 5, grupo: '501', estatus: 'ACTIVO' },
+      { matricula: '20250102', nombre: 'Carlos Eduardo Ramírez Ruiz', semestre: 5, grupo: '501', estatus: 'ACTIVO' },
+      { matricula: '20250103', nombre: 'Valeria Gómez Hernández', semestre: 7, grupo: '702', estatus: 'ACTIVO' },
+      { matricula: '20250104', nombre: 'Diego Armando Torres Silva', semestre: 3, grupo: '301', estatus: 'BAJA_DEFINITIVA' },
+      { matricula: '20250105', nombre: 'Fernanda Morales Castillo', semestre: 7, grupo: '701', estatus: 'ACTIVO' },
+      { matricula: '20250106', nombre: 'Luis Ángel Pérez Mendoza', semestre: 1, grupo: '102', estatus: 'ACTIVO' },
+      { matricula: '20250107', nombre: 'Mariana Jiménez Ortega', semestre: 9, grupo: '901', estatus: 'ACTIVO' }
+    ];
+
+    let participantes = JSON.parse(JSON.stringify(INITIAL_DATA));
+    let currentStatusFilter = 'TODOS';
+    let currentSearchQuery = '';
+    let pendingBajaMatricula = null;
+
+    // Referencias a elementos del formulario
+    const inputMatricula = document.getElementById('input-matricula');
+    const inputNombre = document.getElementById('input-nombre');
+    const inputSemestre = document.getElementById('input-semestre');
+    const inputGrupo = document.getElementById('input-grupo');
+    const alertBox = document.getElementById('matricula-alert-box');
+    const btnRegistrar = document.getElementById('btn-registrar');
+    const btnRegistrarText = document.getElementById('btn-registrar-text');
+
+    // =========================================================================
+    // 2. VALIDACIÓN EN TIEMPO REAL DE MATRÍCULA
+    // =========================================================================
+    function cleanMatricula(raw) {
+      return raw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 9);
+    }
+
+    function cleanGrupo(raw) {
+      return raw.replace(/\s+/g, '').toUpperCase();
+    }
+
+    function fillDemoMatricula(mat) {
+      inputMatricula.value = mat;
+      validateMatriculaLive();
+      inputMatricula.focus();
+    }
+
+    function validateMatriculaLive() {
+      const cleaned = cleanMatricula(inputMatricula.value);
+      if (inputMatricula.value !== cleaned) {
+        inputMatricula.value = cleaned;
+      }
+
+      if (!cleaned) {
+        alertBox.classList.add('hidden');
+        btnRegistrar.disabled = false;
+        btnRegistrarText.textContent = 'Confirmar Inscripción';
+        inputMatricula.classList.remove('border-rose-500', 'border-amber-500', 'border-emerald-500');
+        return { valid: false };
+      }
+
+      const existing = participantes.find(p => p.matricula === cleaned);
+
+      if (existing) {
+        if (existing.estatus === 'BAJA_DEFINITIVA') {
+          alertBox.className = 'rounded-xl p-3.5 border border-rose-300 bg-rose-50 text-rose-900 text-xs sm:text-sm leading-relaxed flex items-start gap-2.5';
+          alertBox.innerHTML = `
+            <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+            </svg>
+            <div>
+              <div class="font-bold text-rose-800">Reingreso bloqueado por baja definitiva</div>
+              <p class="mt-0.5">El alumno <strong>${existing.nombre}</strong> se retiró del evento y tiene el reingreso bloqueado de forma permanente.</p>
+            </div>
+          `;
+          inputMatricula.classList.remove('border-amber-500', 'border-emerald-500');
+          inputMatricula.classList.add('border-rose-500');
+          btnRegistrar.disabled = true;
+          btnRegistrarText.textContent = 'Inscripción Bloqueada';
+          return { valid: false };
+        } else {
+          alertBox.className = 'rounded-xl p-3.5 border border-amber-300 bg-amber-50 text-amber-900 text-xs sm:text-sm leading-relaxed flex items-start gap-2.5';
+          alertBox.innerHTML = `
+            <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <div class="font-bold text-amber-800">Este alumno ya está inscrito</div>
+              <p class="mt-0.5">La matrícula pertenece a <strong>${existing.nombre}</strong> (${existing.semestre}° Semestre • Grupo ${existing.grupo}), quien ya participa activamente en la feria.</p>
+            </div>
+          `;
+          inputMatricula.classList.remove('border-rose-500', 'border-emerald-500');
+          inputMatricula.classList.add('border-amber-500');
+          btnRegistrar.disabled = true;
+          btnRegistrarText.textContent = 'Alumno Ya Inscrito';
+          return { valid: false };
+        }
+      }
+
+      // Disponible
+      alertBox.className = 'rounded-xl p-3 border border-emerald-200 bg-emerald-50/90 text-emerald-800 text-xs sm:text-sm flex items-center gap-2';
+      alertBox.innerHTML = `
+        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>Matrícula <strong>${cleaned}</strong> disponible para inscripción.</span>
+      `;
+      inputMatricula.classList.remove('border-rose-500', 'border-amber-500');
+      inputMatricula.classList.add('border-emerald-500');
+      btnRegistrar.disabled = false;
+      btnRegistrarText.textContent = 'Confirmar Inscripción';
+      return { valid: true };
+    }
+
+    inputMatricula.addEventListener('input', validateMatriculaLive);
+    inputGrupo.addEventListener('input', () => {
+      inputGrupo.value = cleanGrupo(inputGrupo.value);
+    });
+
+    // Envío de inscripción
+    document.getElementById('form-registro').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const check = validateMatriculaLive();
+      const matricula = cleanMatricula(inputMatricula.value);
+      const nombre = inputNombre.value.trim();
+      const semestre = parseInt(inputSemestre.value, 10);
+      const grupo = cleanGrupo(inputGrupo.value);
+
+      if (!matricula || !nombre || !semestre || !grupo) {
+        showToast('Por favor completa todos los campos obligatorios.', 'warning');
+        return;
+      }
+
+      if (!check.valid) return;
+
+      participantes.unshift({
+        matricula,
+        nombre,
+        semestre,
+        grupo,
+        estatus: 'ACTIVO'
+      });
+
+      inputMatricula.value = '';
+      inputNombre.value = '';
+      inputSemestre.value = '';
+      inputGrupo.value = '';
+      validateMatriculaLive();
+
+      renderAll();
+      showToast(`¡Listo! ${nombre} quedó inscrito en la feria.`, 'success');
+    });
+
+    // =========================================================================
+    // 3. BUSCADOR Y DIRECTORIO RESPONSIVO (MÓVIL + ESCRITORIO)
+    // =========================================================================
+    document.getElementById('search-directory').addEventListener('input', (e) => {
+      currentSearchQuery = e.target.value.trim().toLowerCase();
+      renderDirectory();
+    });
+
+    function setStatusFilter(status) {
+      currentStatusFilter = status;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === status) {
+          btn.className = 'filter-pill flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all';
+        } else {
+          btn.className = 'filter-pill flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        }
+      });
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const desktopTbody = document.getElementById('desktop-tbody');
+      const mobileList = document.getElementById('mobile-cards-list');
+      const countLabel = document.getElementById('directory-count');
+
+      const filtered = participantes.filter(p => {
+        const matchesStatus = currentStatusFilter === 'TODOS' || p.estatus === currentStatusFilter;
+        const matchesQuery =
+          !currentSearchQuery ||
+          p.matricula.toLowerCase().includes(currentSearchQuery) ||
+          p.nombre.toLowerCase().includes(currentSearchQuery) ||
+          p.grupo.toLowerCase().includes(currentSearchQuery);
+        return matchesStatus && matchesQuery;
+      });
+
+      countLabel.textContent = `Mostrando ${filtered.length} de ${participantes.length} alumnos`;
+
+      if (filtered.length === 0) {
+        const emptyHtml = `
+          <div class="py-12 px-5 text-center text-slate-500">
+            <div class="font-semibold text-slate-700 text-sm">No se encontraron participantes</div>
+            <div class="text-xs mt-1">Intenta buscar con otra matrícula, nombre o grupo.</div>
+          </div>
+        `;
+        desktopTbody.innerHTML = `<tr><td colspan="4">${emptyHtml}</td></tr>`;
+        mobileList.innerHTML = emptyHtml;
+        return;
+      }
+
+      // Renderizado Escritorio (Tabla)
+      desktopTbody.innerHTML = filtered.map(p => {
+        const isActivo = p.estatus === 'ACTIVO';
+        const badge = isActivo
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Activo
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Baja definitiva
+             </span>`;
+
+        const action = isActivo
+          ? `<button type="button" onclick="openBajaModal('${p.matricula}')"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors">
+               Dar de baja
+             </button>`
+          : `<span class="text-xs text-slate-400 font-medium">Sin reingreso</span>`;
+
+        return `
+          <tr class="${isActivo ? 'hover:bg-slate-50/90' : 'bg-slate-50/50'} transition-colors">
+            <td class="py-3.5 px-5">
+              <div class="font-semibold ${isActivo ? 'text-slate-900' : 'text-slate-500'}">${p.nombre}</div>
+              <div class="text-xs font-medium text-slate-500 mt-0.5">Matrícula: <span class="${isActivo ? 'text-slate-700' : 'line-through'} font-semibold">${p.matricula}</span></div>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">
+              ${p.semestre}° Semestre • Grupo <strong class="text-slate-800">${p.grupo}</strong>
+            </td>
+            <td class="py-3.5 px-4">${badge}</td>
+            <td class="py-3.5 px-5 text-right whitespace-nowrap">${action}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Renderizado Móvil (Tarjetas táctiles sin scroll horizontal)
+      mobileList.innerHTML = filtered.map(p => {
+        const isActivo = p.estatus === 'ACTIVO';
+        const badge = isActivo
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Activo
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+               <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Baja definitiva
+             </span>`;
+
+        const actionBtn = isActivo
+          ? `<button type="button" onclick="openBajaModal('${p.matricula}')"
+               class="w-full mt-3 py-2.5 px-4 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 active:bg-rose-100 border border-rose-200 transition-colors">
+               Dar de baja del evento
+             </button>`
+          : `<div class="mt-2.5 text-xs text-slate-400 font-medium">Retirado · Reingreso bloqueado</div>`;
+
+        return `
+          <div class="p-4 ${isActivo ? 'bg-white' : 'bg-slate-50/70'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold ${isActivo ? 'text-slate-900' : 'text-slate-500'}">${p.nombre}</div>
+                <div class="text-xs text-slate-500 mt-0.5">Matrícula: <span class="font-semibold ${isActivo ? 'text-slate-700' : 'line-through'}">${p.matricula}</span></div>
+              </div>
+              <div class="shrink-0">${badge}</div>
+            </div>
+            <div class="text-xs text-slate-600 mt-2">
+              ${p.semestre}° Semestre • Grupo <strong class="text-slate-800">${p.grupo}</strong>
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. MODAL DE CONFIRMACIÓN DE BAJA DEFINITIVA
+    // =========================================================================
+    function openBajaModal(matricula) {
+      const target = participantes.find(p => p.matricula === matricula);
+      if (!target) return;
+
+      pendingBajaMatricula = matricula;
+      document.getElementById('modal-baja-nombre').textContent = target.nombre;
+      document.getElementById('modal-baja-meta').textContent = `Matrícula: ${target.matricula} • ${target.semestre}° Semestre • Grupo ${target.grupo}`;
+
+      const modal = document.getElementById('modal-baja');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBajaModal() {
+      pendingBajaMatricula = null;
+      const modal = document.getElementById('modal-baja');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-confirmar-baja').addEventListener('click', () => {
+      if (!pendingBajaMatricula) return;
+      const idx = participantes.findIndex(p => p.matricula === pendingBajaMatricula);
+      if (idx !== -1) {
+        participantes[idx].estatus = 'BAJA_DEFINITIVA';
+        const nombreAlumno = participantes[idx].nombre;
+        closeBajaModal();
+        validateMatriculaLive();
+        renderAll();
+        showToast(`Se registró la baja definitiva de ${nombreAlumno}.`, 'danger');
+      }
+    });
+
+    function resetDemoData() {
+      participantes = JSON.parse(JSON.stringify(INITIAL_DATA));
+      currentStatusFilter = 'TODOS';
+      currentSearchQuery = '';
+      document.getElementById('search-directory').value = '';
+      setStatusFilter('TODOS');
+      validateMatriculaLive();
+      renderAll();
+      showToast('Lista de participantes restaurada.', 'info');
+    }
+
+    // =========================================================================
+    // 5. CONTADORES Y NOTIFICACIONES
+    // =========================================================================
+    function updateStats() {
+      const total = participantes.length;
+      const activos = participantes.filter(p => p.estatus === 'ACTIVO').length;
+      const bajas = participantes.filter(p => p.estatus === 'BAJA_DEFINITIVA').length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-activos').textContent = activos;
+      document.getElementById('stat-bajas').textContent = bajas;
+    }
+
+    function renderAll() {
+      updateStats();
+      renderDirectory();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-900 border-emerald-700 text-white',
+        danger: 'bg-rose-900 border-rose-700 text-white',
+        warning: 'bg-amber-900 border-amber-700 text-white',
+        info: 'bg-slate-900 border-slate-700 text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto rounded-2xl border px-4 py-3.5 text-xs sm:text-sm font-medium shadow-xl transition-all ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
