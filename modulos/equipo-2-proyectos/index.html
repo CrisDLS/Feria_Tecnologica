@@ -1,0 +1,297 @@
+<!--
+  modulos/equipo-2-proyectos/index.html — Plantilla base del Módulo 2: Proyectos (Equipo 2).
+  Basada en docs/WhatsApp Image 2026-12-04 at 8.56.08 AM.jpeg y prototipos/feriatech_simulador.html.
+  El Equipo 2 puede tomar este archivo como base o sustituirlo por su implementación final.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 2: Proyectos — Feria Tecnológica</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <div class="app">
+    <aside class="side" id="sidebar" aria-label="Barra lateral de módulos">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/>
+          </svg>
+        </div>
+        <div>
+          <strong>Feria Tecnológica</strong>
+          <small>Módulo 2 · Proyectos</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <div class="nav-label">Menú Principal</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="../../index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+              </span>
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../equipo-1-participantes/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              Participantes
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="index.html" aria-current="page">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </span>
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../equipo-3-evaluaciones/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              </span>
+              Evaluaciones y Resultados
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="side-foot">
+        <strong>Equipo 2 · Proyectos</strong>
+        Administra <code>proyectos</code> y vincula matrículas activas vía <code>proyecto_participantes</code>.
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="top-left">
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="crumb">FeriaTech <span aria-hidden="true">/</span> <b>Proyectos</b></div>
+        </div>
+
+        <div class="user-area">
+          <span class="env-badge">Equipo 2 · Plantilla Base</span>
+          <div class="avatar" aria-hidden="true">E2</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Gestión de Proyectos</h1>
+            <p>Registro, consulta, administración de categorías oficiales y vinculación de participantes activos.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="../../prototipos/feriatech_simulador.html">Ver prototipo completo →</a>
+          </div>
+        </div>
+
+        <div class="base-notice">
+          <strong>Plantilla base para el Equipo 2:</strong> Pueden conectar este archivo a <code>/api/proyectos</code> y al buscador de activos <code>GET /api/participantes?estatus=ACTIVO&amp;q=texto</code>, o migrar aquí la lógica de <code>prototipos/feriatech_simulador.html</code>.
+        </div>
+
+        <section aria-label="Resumen de proyectos">
+          <div class="stats">
+            <article class="card stat">
+              <div>
+                <small>Proyectos registrados</small>
+                <strong>3</strong>
+              </div>
+              <div class="badge-icon blue" aria-hidden="true">▤</div>
+            </article>
+            <article class="card stat">
+              <div>
+                <small>Categorías oficiales</small>
+                <strong>4</strong>
+              </div>
+              <div class="badge-icon purple" aria-hidden="true">◇</div>
+            </article>
+            <article class="card stat">
+              <div>
+                <small>Participantes vinculados</small>
+                <strong>6</strong>
+              </div>
+              <div class="badge-icon green" aria-hidden="true">♙</div>
+            </article>
+            <article class="card stat">
+              <div>
+                <small>Pendientes</small>
+                <strong>1</strong>
+              </div>
+              <div class="badge-icon orange" aria-hidden="true">◷</div>
+            </article>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <!-- Formulario base de registro de proyecto -->
+          <section class="card" aria-labelledby="registrar-proyecto-title">
+            <div class="card-title">
+              <h2 id="registrar-proyecto-title">Registrar proyecto</h2>
+              <span class="pill">POST /api/proyectos</span>
+            </div>
+
+            <form id="form-proyecto">
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="titulo">Título del proyecto *</label>
+                  <input id="titulo" name="titulo" type="text" placeholder="Ej. Sistema Inteligente de Monitoreo" required>
+                </div>
+
+                <div class="field">
+                  <label for="categoria">Categoría oficial *</label>
+                  <select id="categoria" name="categoria" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="Software">Software</option>
+                    <option value="Robótica">Robótica</option>
+                    <option value="IoT">IoT</option>
+                    <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="matricula-buscar">Vincular participante (Matrícula activa)</label>
+                  <input id="matricula-buscar" name="matricula" type="text" placeholder="Ej. 20240101 (solo ACTIVO)">
+                  <small>Excluye automáticamente alumnos con <code>BAJA DEFINITIVA</code>.</small>
+                </div>
+
+                <div class="field span-2">
+                  <label for="descripcion">Descripción *</label>
+                  <textarea id="descripcion" name="descripcion" placeholder="Describe brevemente el objetivo y funcionamiento del proyecto..." required></textarea>
+                </div>
+              </div>
+
+              <div class="actions" style="margin-block-start: 16px;">
+                <button type="reset" class="btn">Cancelar</button>
+                <button type="submit" class="btn primary">Guardar proyecto</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Catálogo de categorías -->
+          <section class="card" aria-labelledby="categorias-title">
+            <div class="card-title">
+              <h2 id="categorias-title">Categorías acordadas</h2>
+              <span class="pill">Lista cerrada</span>
+            </div>
+            <p style="margin-block-start: 0; color: var(--muted); font-size: 13px;">
+              Compartidas exactamente igual entre los Equipos 2 y 3 para filtros y premiación:
+            </p>
+            <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+              <li style="display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;">
+                <strong>Software</strong><span class="pill">C01</span>
+              </li>
+              <li style="display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;">
+                <strong>Robótica</strong><span class="pill">C02</span>
+              </li>
+              <li style="display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;">
+                <strong>IoT</strong><span class="pill">C03</span>
+              </li>
+              <li style="display: flex; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;">
+                <strong>Inteligencia Artificial</strong><span class="pill">C04</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Consulta de proyectos -->
+        <section class="card" aria-labelledby="consulta-proyectos-title">
+          <div class="card-title">
+            <h2 id="consulta-proyectos-title">Consulta de proyectos</h2>
+          </div>
+
+          <search class="filters-bar">
+            <input type="search" class="search-input" placeholder="Buscar por título, categoría o participante..." aria-label="Buscar proyecto">
+            <select class="filter-select" aria-label="Filtrar por categoría">
+              <option value="">Todas las categorías</option>
+              <option>Software</option>
+              <option>Robótica</option>
+              <option>IoT</option>
+              <option>Inteligencia Artificial</option>
+            </select>
+          </search>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="proyectos-caption">
+            <table>
+              <caption id="proyectos-caption">Proyectos de ejemplo para maquetación base</caption>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Proyecto</th>
+                  <th>Categoría</th>
+                  <th>Participantes</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>P001</th>
+                  <td data-label="Proyecto">IA en Salud</td>
+                  <td data-label="Categoría">Inteligencia Artificial</td>
+                  <td data-label="Participantes">20240101, 20240102</td>
+                  <td data-label="Estado"><span class="pill activo">Activo</span></td>
+                </tr>
+                <tr>
+                  <th>P002</th>
+                  <td data-label="Proyecto">Estación Meteorológica IoT</td>
+                  <td data-label="Categoría">IoT</td>
+                  <td data-label="Participantes">20240115</td>
+                  <td data-label="Estado"><span class="pill activo">Activo</span></td>
+                </tr>
+                <tr>
+                  <th>P003</th>
+                  <td data-label="Proyecto">Aula Accesible</td>
+                  <td data-label="Categoría">Software</td>
+                  <td data-label="Participantes">20240128</td>
+                  <td data-label="Estado"><span class="pill pendiente">Pendiente</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menu-toggle");
+    const backdrop = document.getElementById("drawer-backdrop");
+
+    function setDrawer(open) {
+      sidebar.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    menuToggle.addEventListener("click", () => setDrawer(!sidebar.classList.contains("open")));
+    backdrop.addEventListener("click", () => setDrawer(false));
+
+    document.getElementById("form-proyecto").addEventListener("submit", (event) => {
+      event.preventDefault();
+      alert("Plantilla base: conecta este formulario con POST /api/proyectos.");
+    });
+  </script>
+</body>
+</html>

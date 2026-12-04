@@ -1,0 +1,299 @@
+<!--
+  modulos/equipo-3-evaluaciones/index.html — Plantilla base del Módulo 3: Evaluaciones y Resultados (Equipo 3).
+  Basada en docs/Propuesta_Tecnica_RAD.md y shared/schema.sql.
+  El Equipo 3 puede tomar este archivo como base o sustituirlo por su implementación final.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 3: Evaluaciones y Resultados — Feria Tecnológica</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <div class="app">
+    <aside class="side" id="sidebar" aria-label="Barra lateral de módulos">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/>
+          </svg>
+        </div>
+        <div>
+          <strong>Feria Tecnológica</strong>
+          <small>Módulo 3 · Evaluaciones</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <div class="nav-label">Menú Principal</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="../../index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+              </span>
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../equipo-1-participantes/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              Participantes
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../equipo-2-proyectos/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </span>
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="index.html" aria-current="page">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              </span>
+              Evaluaciones y Resultados
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="side-foot">
+        <strong>Equipo 3 · Evaluaciones</strong>
+        Administra <code>evaluadores</code>, <code>evaluaciones</code> y consulta perfiles activos para constancias.
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="top-left">
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="crumb">FeriaTech <span aria-hidden="true">/</span> <b>Evaluaciones y Resultados</b></div>
+        </div>
+
+        <div class="user-area">
+          <span class="env-badge">Equipo 3 · Plantilla Base</span>
+          <div class="avatar" aria-hidden="true">E3</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Evaluaciones y Resultados</h1>
+            <p>Registro de evaluadores, captura de calificaciones (0.0 a 100.0) y tablero de promedios por proyecto.</p>
+          </div>
+        </div>
+
+        <div class="base-notice">
+          <strong>Plantilla base para el Equipo 3:</strong> Conecta con <code>/api/evaluadores</code>, <code>/api/evaluaciones</code>, <code>/api/resultados</code> y consulta constancias en <code>GET /api/participantes/{matricula}</code> (solo participantes <code>ACTIVO</code>; <code>409</code> si tiene <code>BAJA DEFINITIVA</code>).
+        </div>
+
+        <section aria-label="Resumen de evaluaciones">
+          <div class="stats">
+            <article class="card stat">
+              <div>
+                <small>Evaluadores</small>
+                <strong>4</strong>
+              </div>
+              <div class="badge-icon purple" aria-hidden="true">♙</div>
+            </article>
+            <article class="card stat">
+              <div>
+                <small>Proyectos evaluados</small>
+                <strong>3</strong>
+              </div>
+              <div class="badge-icon blue" aria-hidden="true">▤</div>
+            </article>
+            <article class="card stat">
+              <div>
+                <small>Promedio general</small>
+                <strong>91.5</strong>
+              </div>
+              <div class="badge-icon green" aria-hidden="true">★</div>
+            </article>
+            <article class="card stat">
+              <div>
+                <small>Escala oficial</small>
+                <strong>0–100</strong>
+              </div>
+              <div class="badge-icon orange" aria-hidden="true">✓</div>
+            </article>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <!-- Formulario de captura de evaluación -->
+          <section class="card" aria-labelledby="captura-eval-title">
+            <div class="card-title">
+              <h2 id="captura-eval-title">Capturar evaluación</h2>
+              <span class="pill">POST /api/evaluaciones</span>
+            </div>
+
+            <form id="form-evaluacion">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="id_proyecto">Proyecto *</label>
+                  <select id="id_proyecto" name="id_proyecto" required>
+                    <option value="">Selecciona un proyecto</option>
+                    <option value="1">P001 — IA en Salud (Inteligencia Artificial)</option>
+                    <option value="2">P002 — Estación Meteorológica IoT (IoT)</option>
+                    <option value="3">P003 — Aula Accesible (Software)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="id_evaluador">Evaluador *</label>
+                  <select id="id_evaluador" name="id_evaluador" required>
+                    <option value="">Selecciona un juez</option>
+                    <option value="1">Dra. Elena Soto — Inteligencia Artificial</option>
+                    <option value="2">Ing. Carlos Ruiz — Software</option>
+                    <option value="3">Mtro. Pablo Ortiz — IoT</option>
+                  </select>
+                </div>
+
+                <div class="field span-2">
+                  <label for="calificacion">Calificación (0.0 a 100.0) *</label>
+                  <input id="calificacion" name="calificacion" type="number" min="0" max="100" step="0.1" placeholder="Ej. 94.5" required>
+                </div>
+
+                <div class="field span-2">
+                  <label for="observaciones">Observaciones</label>
+                  <textarea id="observaciones" name="observaciones" placeholder="Comentarios técnicos de la rúbrica de evaluación..."></textarea>
+                </div>
+              </div>
+
+              <div class="actions" style="margin-block-start: 16px;">
+                <button type="reset" class="btn">Limpiar</button>
+                <button type="submit" class="btn primary">Guardar calificación</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Registro rápido de evaluador -->
+          <section class="card" aria-labelledby="nuevo-eval-title">
+            <div class="card-title">
+              <h2 id="nuevo-eval-title">Registrar evaluador</h2>
+              <span class="pill">POST /api/evaluadores</span>
+            </div>
+
+            <form id="form-evaluador">
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="nombre_evaluador">Nombre del evaluador *</label>
+                  <input id="nombre_evaluador" name="nombre_evaluador" type="text" placeholder="Ej. Dra. Elena Soto" required>
+                </div>
+
+                <div class="field span-2">
+                  <label for="especialidad">Especialidad *</label>
+                  <select id="especialidad" name="especialidad" required>
+                    <option value="">Selecciona especialidad</option>
+                    <option value="Software">Software</option>
+                    <option value="Robótica">Robótica</option>
+                    <option value="IoT">IoT</option>
+                    <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions" style="margin-block-start: 16px;">
+                <button type="submit" class="btn green">+ Agregar evaluador</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Tablero de resultados -->
+        <section class="card" aria-labelledby="resultados-title">
+          <div class="card-title">
+            <h2 id="resultados-title">Tablero de resultados (Promedio aritmético)</h2>
+            <span class="pill">GET /api/resultados</span>
+          </div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="resultados-caption">
+            <table>
+              <caption id="resultados-caption">Ranking de ejemplo por categoría y puntaje final</caption>
+              <thead>
+                <tr>
+                  <th>Proyecto</th>
+                  <th>Categoría</th>
+                  <th>Evaluaciones</th>
+                  <th>Promedio final</th>
+                  <th>Constancias</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>IA en Salud (P001)</th>
+                  <td data-label="Categoría">Inteligencia Artificial</td>
+                  <td data-label="Evaluaciones">3 jueces</td>
+                  <td data-label="Promedio"><span class="pill activo">95.3 / 100</span></td>
+                  <td data-label="Constancias"><button type="button" class="btn sm">Consultar integrantes</button></td>
+                </tr>
+                <tr>
+                  <th>Estación Meteorológica IoT (P002)</th>
+                  <td data-label="Categoría">IoT</td>
+                  <td data-label="Evaluaciones">2 jueces</td>
+                  <td data-label="Promedio"><span class="pill activo">91.0 / 100</span></td>
+                  <td data-label="Constancias"><button type="button" class="btn sm">Consultar integrantes</button></td>
+                </tr>
+                <tr>
+                  <th>Aula Accesible (P003)</th>
+                  <td data-label="Categoría">Software</td>
+                  <td data-label="Evaluaciones">2 jueces</td>
+                  <td data-label="Promedio"><span class="pill pendiente">88.2 / 100</span></td>
+                  <td data-label="Constancias"><button type="button" class="btn sm">Consultar integrantes</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menu-toggle");
+    const backdrop = document.getElementById("drawer-backdrop");
+
+    function setDrawer(open) {
+      sidebar.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    menuToggle.addEventListener("click", () => setDrawer(!sidebar.classList.contains("open")));
+    backdrop.addEventListener("click", () => setDrawer(false));
+
+    document.getElementById("form-evaluacion").addEventListener("submit", (event) => {
+      event.preventDefault();
+      alert("Plantilla base: conecta este formulario con POST /api/evaluaciones.");
+    });
+
+    document.getElementById("form-evaluador").addEventListener("submit", (event) => {
+      event.preventDefault();
+      alert("Plantilla base: conecta este formulario con POST /api/evaluadores.");
+    });
+  </script>
+</body>
+</html>
