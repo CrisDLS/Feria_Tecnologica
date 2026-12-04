@@ -73,19 +73,40 @@ El desarrollo se organiza en **4 fases RAD** que permiten construir y validar lo
 
 ---
 
-## Estructura del Repositorio
+## Estructura del Repositorio (Mapa de Carpetas)
+
+Mapa general del proyecto para que los 3 equipos ubiquen dónde va cada archivo durante el desarrollo en paralelo y la integración final:
 
 ```text
 Feria_Tecnologica/
-├── README.md
-├── docs/
+├── .gitignore                              # Reglas para ignorar archivos temporales, .venv/ y *.db
+├── README.md                               # Documentación principal, problemática y mapa del proyecto
+├── index.html                              # (Fase 4) Menú principal que unifica los 3 módulos
+├── docs/                                   # Documentación técnica, acuerdos RAD y casos de prueba
 │   ├── Propuesta Técnica RAD - Sistema Feria Tecnológica (1).pdf
 │   ├── Especificación Técnica y Acuerdos - Equipo 1 (Participantes).pdf
 │   └── Parte 2_ Diseño Técnico, Pantallas y Pruebas - Equipo 1.pdf
-└── prototipos/
-    ├── portal_oficial_registro_de_participantes_feria_tecnol_gica.html
-    └── feriatech_simulador.html
+├── prototipos/                             # Maquetas HTML iniciales de referencia
+│   ├── portal_oficial_registro_de_participantes_feria_tecnol_gica.html
+│   └── feriatech_simulador.html
+├── shared/                                 # Parte 1: Recursos y contratos compartidos
+│   ├── schema.sql                          # Script SQL con las 5 tablas maestras y puente
+│   └── mock-data/                          # Datos de prueba JSON compartidos entre los 3 equipos
+├── backend/                                # API REST centralizada en Python (Flask + SQLite)
+│   ├── app.py                              # Servidor Flask y configuración de CORS / rutas base
+│   ├── db.py                               # Conexión e inicialización de la base de datos (feria.db)
+│   ├── requirements.txt                    # Dependencias de Python (flask, flask-cors, etc.)
+│   └── routes/                             # Endpoints separados por módulo para evitar conflictos
+│       ├── participantes.py                # Rutas /api/participantes (Equipo 1)
+│       ├── proyectos.py                    # Rutas /api/proyectos y categorías (Equipo 2)
+│       └── evaluaciones.py                 # Rutas /api/evaluadores, evaluaciones y resultados (Equipo 3)
+└── modulos/                                # Parte 2: Desarrollo simultáneo de pantallas (Frontend)
+    ├── equipo-1-participantes/             # Pantallas HTML/CSS/JS del Módulo 1 (Participantes)
+    ├── equipo-2-proyectos/                 # Pantallas HTML/CSS/JS del Módulo 2 (Proyectos)
+    └── equipo-3-evaluaciones/              # Pantallas HTML/CSS/JS del Módulo 3 (Evaluaciones)
 ```
+
+> **Nota para los equipos:** Cada equipo trabaja dentro de su carpeta en `modulos/` (y su archivo correspondiente en `backend/routes/`), manteniendo intactos los contratos de `shared/` para evitar conflictos al combinar cambios.
 
 ### Documentación (`docs/`)
 
