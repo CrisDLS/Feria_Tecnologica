@@ -1,31 +1,272 @@
 <!--
-  index.html — Menú principal del Sistema de Gestión para Feria Tecnológica Universitaria (Fase 4: Integración).
-  Unifica la navegación hacia los módulos de los 3 equipos:
-  1. Participantes (Equipo 1)
-  2. Proyectos (Equipo 2)
-  3. Evaluaciones y Resultados (Equipo 3)
+  index.html — Menú principal del Sistema de Gestión para Feria Tecnológica Universitaria.
+  Base visual unificada combinando la referencia gráfica del proyecto y el prototipo del Equipo 2.
+  Conecta los módulos de los 3 equipos:
+  1. Participantes (Equipo 1) -> modulos/equipo-1-participantes/index.html
+  2. Proyectos (Equipo 2)     -> modulos/equipo-2-proyectos/index.html
+  3. Evaluaciones (Equipo 3)  -> modulos/equipo-3-evaluaciones/index.html
 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feria Tecnológica Universitaria — Inicio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feria Tecnológica Universitaria — Panel Principal</title>
+  <link rel="stylesheet" href="shared/styles.css">
 </head>
 <body>
-  <header>
-    <h1>Feria Tecnológica Universitaria</h1>
-    <p>Sistema modular de gestión (RAD)</p>
-  </header>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
 
-  <main>
-    <nav aria-label="Módulos del sistema">
-      <ul>
-        <li><a href="modulos/equipo-1-participantes/">Módulo 1: Participantes (Equipo 1)</a></li>
-        <li><a href="modulos/equipo-2-proyectos/">Módulo 2: Proyectos (Equipo 2)</a></li>
-        <li><a href="modulos/equipo-3-evaluaciones/">Módulo 3: Evaluaciones y Resultados (Equipo 3)</a></li>
-      </ul>
-    </nav>
-  </main>
+  <div class="app">
+    <aside class="side" id="sidebar" aria-label="Barra lateral de módulos">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/>
+          </svg>
+        </div>
+        <div>
+          <strong>Feria Tecnológica</strong>
+          <small>Gestión Universitaria · RAD</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <div class="nav-label">Menú Principal</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="index.html" aria-current="page">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+              </span>
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="modulos/equipo-1-participantes/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              Participantes
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="modulos/equipo-2-proyectos/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </span>
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="modulos/equipo-3-evaluaciones/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              </span>
+              Evaluaciones y Resultados
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="side-foot">
+        <div class="api-status">
+          <span class="status-dot" id="api-dot" aria-hidden="true"></span>
+          <span id="api-label">Comprobando API...</span>
+        </div>
+        <span id="api-detail">Backend Flask en puerto 5000</span>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="top-left">
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="crumb">FeriaTech <span aria-hidden="true">/</span> <b>Panel principal</b></div>
+        </div>
+
+        <div class="user-area">
+          <span class="env-badge">Metodología RAD · 3 Equipos</span>
+          <div class="avatar" aria-hidden="true">FT</div>
+          <div class="user-info">
+            <b>Coordinación</b>
+            <small>Feria Tecnológica</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="welcome-banner" aria-labelledby="welcome-title">
+          <div>
+            <h1 id="welcome-title">¡Bienvenido al Sistema de Feria Tecnológica!</h1>
+            <p>Administra participantes, proyectos y evaluaciones desde un entorno unificado con base de datos compartida.</p>
+          </div>
+        </section>
+
+        <section aria-label="Resumen general">
+          <div class="stats">
+            <article class="card stat">
+              <div>
+                <small>Participantes activos</small>
+                <strong id="stat-participantes">—</strong>
+              </div>
+              <div class="badge-icon green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+            </article>
+
+            <article class="card stat">
+              <div>
+                <small>Proyectos registrados</small>
+                <strong id="stat-proyectos">—</strong>
+              </div>
+              <div class="badge-icon blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </div>
+            </article>
+
+            <article class="card stat">
+              <div>
+                <small>Categorías</small>
+                <strong id="stat-categorias">4</strong>
+              </div>
+              <div class="badge-icon purple" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </div>
+            </article>
+
+            <article class="card stat">
+              <div>
+                <small>Evaluaciones</small>
+                <strong id="stat-evaluaciones">—</strong>
+              </div>
+              <div class="badge-icon orange" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="quick-actions-title">
+          <h2 class="section-title" id="quick-actions-title">Acciones rápidas</h2>
+          <div class="quick-actions">
+            <a class="btn primary" href="modulos/equipo-1-participantes/index.html">+ Registrar Participante</a>
+            <a class="btn blue" href="modulos/equipo-2-proyectos/index.html">+ Registrar Proyecto</a>
+            <a class="btn green" href="modulos/equipo-3-evaluaciones/index.html">Ver Resultados y Evaluar</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="modules-title">
+          <h2 class="section-title" id="modules-title">Módulos del sistema</h2>
+          <div class="modules-grid">
+            <article class="card module-card">
+              <div class="module-head">
+                <span class="pill">Equipo 1</span>
+              </div>
+              <h3>Gestión de Participantes</h3>
+              <p>Alta rápida de alumnos con validación en vivo, directorio con búsqueda instantánea, edición académica y control de bajas definitivas.</p>
+              <div class="module-meta">Tabla maestra: <code>participantes</code> (PK: <code>matricula</code>)</div>
+              <a class="module-link" href="modulos/equipo-1-participantes/index.html">Abrir Módulo 1 →</a>
+            </article>
+
+            <article class="card module-card">
+              <div class="module-head">
+                <span class="pill">Equipo 2</span>
+              </div>
+              <h3>Gestión de Proyectos</h3>
+              <p>Registro y consulta de proyectos, administración de categorías oficiales y vinculación de integrantes activos mediante matrícula.</p>
+              <div class="module-meta">Tablas: <code>proyectos</code> y <code>proyecto_participantes</code></div>
+              <a class="module-link" href="modulos/equipo-2-proyectos/index.html">Abrir Módulo 2 →</a>
+            </article>
+
+            <article class="card module-card">
+              <div class="module-head">
+                <span class="pill">Equipo 3</span>
+              </div>
+              <h3>Evaluaciones y Resultados</h3>
+              <p>Registro de evaluadores, captura de calificaciones por proyecto (0.0 a 100.0) y consulta de resultados y constancias.</p>
+              <div class="module-meta">Tablas: <code>evaluadores</code> y <code>evaluaciones</code></div>
+              <a class="module-link" href="modulos/equipo-3-evaluaciones/index.html">Abrir Módulo 3 →</a>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menu-toggle");
+    const backdrop = document.getElementById("drawer-backdrop");
+
+    function setDrawer(open) {
+      sidebar.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.contains("open");
+      setDrawer(!isOpen);
+    });
+
+    backdrop.addEventListener("click", () => setDrawer(false));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sidebar.classList.contains("open")) {
+        setDrawer(false);
+        menuToggle.focus();
+      }
+    });
+
+    async function loadDashboardStatus() {
+      const apiDot = document.getElementById("api-dot");
+      const apiLabel = document.getElementById("api-label");
+      const apiDetail = document.getElementById("api-detail");
+      const base = "http://127.0.0.1:5000/api";
+
+      try {
+        const health = await fetch(`${base}/health`);
+        if (!health.ok) throw new Error("API no disponible");
+
+        apiDot.classList.add("online");
+        apiLabel.textContent = "API conectada";
+        apiDetail.textContent = "Flask activo en :5000";
+
+        const [resPart, resProy, resEval] = await Promise.allSettled([
+          fetch(`${base}/participantes?estatus=ACTIVO`).then((r) => (r.ok ? r.json() : null)),
+          fetch(`${base}/proyectos`).then((r) => (r.ok ? r.json() : null)),
+          fetch(`${base}/evaluaciones`).then((r) => (r.ok ? r.json() : null))
+        ]);
+
+        if (resPart.status === "fulfilled" && Array.isArray(resPart.value)) {
+          document.getElementById("stat-participantes").textContent = resPart.value.length;
+        }
+        if (resProy.status === "fulfilled" && Array.isArray(resProy.value)) {
+          document.getElementById("stat-proyectos").textContent = resProy.value.length;
+        }
+        if (resEval.status === "fulfilled" && Array.isArray(resEval.value)) {
+          document.getElementById("stat-evaluaciones").textContent = resEval.value.length;
+        }
+      } catch {
+        apiDot.classList.add("offline");
+        apiLabel.textContent = "API sin conexión";
+        apiDetail.textContent = "Inicia backend/app.py";
+      }
+    }
+
+    loadDashboardStatus();
+  </script>
 </body>
 </html>
