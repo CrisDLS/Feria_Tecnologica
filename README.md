@@ -81,16 +81,20 @@ Mapa general del proyecto para que los 3 equipos ubiquen dónde va cada archivo 
 Feria_Tecnologica/
 ├── .gitignore                              # Reglas para ignorar archivos temporales, .venv/ y *.db
 ├── README.md                               # Documentación principal, problemática y mapa del proyecto
-├── index.html                              # (Fase 4) Menú principal que unifica los 3 módulos
-├── docs/                                   # Documentación técnica, acuerdos RAD y casos de prueba
-│   ├── Propuesta Técnica RAD - Sistema Feria Tecnológica (1).pdf
-│   ├── Especificación Técnica y Acuerdos - Equipo 1 (Participantes).pdf
-│   └── Parte 2_ Diseño Técnico, Pantallas y Pruebas - Equipo 1.pdf
+├── index.html                              # Menú principal que unifica los 3 módulos
+├── docs/                                   # Documentación técnica, transcripciones .md y referencias visuales
+│   ├── Propuesta_Tecnica_RAD.md
+│   ├── Especificacion_Tecnica_Equipo_1.md
+│   ├── Parte_2_Diseno_Tecnico_Equipo_1.md
+│   ├── Pantallas Módulo Participantes (1).pdf
+│   ├── Metodología RAD – Parte 2 Diseño Técnico, Interfaces y Pruebas (Equipo 1).pdf
+│   └── WhatsApp Image 2026-12-04 at 8.56.08 AM.jpeg
 ├── prototipos/                             # Maquetas HTML iniciales de referencia
 │   ├── portal_oficial_registro_de_participantes_feria_tecnol_gica.html
 │   └── feriatech_simulador.html
 ├── shared/                                 # Parte 1: Recursos y contratos compartidos
 │   ├── schema.sql                          # Script SQL con las 5 tablas maestras y puente
+│   ├── styles.css                          # Hoja de estilos base compartida para los módulos
 │   └── mock-data/                          # Datos de prueba JSON compartidos entre los 3 equipos
 ├── backend/                                # API REST centralizada en Python (Flask + SQLite)
 │   ├── app.py                              # Servidor Flask y configuración de CORS / rutas base
@@ -101,18 +105,71 @@ Feria_Tecnologica/
 │       ├── proyectos.py                    # Rutas /api/proyectos y categorías (Equipo 2)
 │       └── evaluaciones.py                 # Rutas /api/evaluadores, evaluaciones y resultados (Equipo 3)
 └── modulos/                                # Parte 2: Desarrollo simultáneo de pantallas (Frontend)
-    ├── equipo-1-participantes/             # Pantallas HTML/CSS/JS del Módulo 1 (Participantes)
-    ├── equipo-2-proyectos/                 # Pantallas HTML/CSS/JS del Módulo 2 (Proyectos)
-    └── equipo-3-evaluaciones/              # Pantallas HTML/CSS/JS del Módulo 3 (Evaluaciones)
+    ├── equipo-1-participantes/index.html   # Plantilla base y pantallas del Módulo 1 (Participantes)
+    ├── equipo-2-proyectos/index.html       # Plantilla base y pantallas del Módulo 2 (Proyectos)
+    └── equipo-3-evaluaciones/index.html    # Plantilla base y pantallas del Módulo 3 (Evaluaciones)
 ```
 
 > **Nota para los equipos:** Cada equipo trabaja dentro de su carpeta en `modulos/` (y su archivo correspondiente en `backend/routes/`), manteniendo intactos los contratos de `shared/` para evitar conflictos al combinar cambios.
 
+---
+
+## Instalación y Puesta en Marcha (Entorno Local)
+
+### Requisitos previos
+- **Python 3.10 o superior** (incluye `pip` y `venv`).
+- **Git** para clonar y trabajar en el repositorio.
+
+### 1. Crear y activar el entorno virtual (`.venv`)
+
+Desde la raíz del proyecto (`Feria_Tecnologica/`):
+
+**En Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+> *Nota:* Si PowerShell bloquea la ejecución de scripts, habilítalos para tu usuario con:
+> `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
+**En macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Instalar dependencias
+
+Con el entorno virtual activo (`(.venv)` visible en la terminal), instala las librerías de [backend/requirements.txt](backend/requirements.txt):
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+### 3. Iniciar el backend (Flask + SQLite)
+
+Ejecuta el servidor desde la raíz del proyecto:
+
+```bash
+python backend/app.py
+```
+
+- Al iniciar por primera vez, [backend/db.py](backend/db.py) crea automáticamente la base de datos `backend/feria.db` a partir de [shared/schema.sql](shared/schema.sql).
+- El servidor queda disponible en `http://127.0.0.1:5000`.
+- Puedes comprobar que está activo abriendo `http://127.0.0.1:5000/api/health`.
+
+### 4. Abrir el frontend
+
+- Abre [index.html](index.html) con la extensión **Live Server** de VS Code (recomendado) o directamente en tu navegador para acceder al panel principal y a los tres módulos (`modulos/equipo-1-participantes/`, `modulos/equipo-2-proyectos/` y `modulos/equipo-3-evaluaciones/`).
+
+---
+
 ### Documentación (`docs/`)
 
-- [Propuesta Técnica RAD - Sistema Feria Tecnológica (1).pdf](docs/Propuesta%20T%C3%A9cnica%20RAD%20-%20Sistema%20Feria%20Tecnol%C3%B3gica%20(1).pdf): Parte 1 — Modelo de datos compartido, tablas puente, reglas de negocio y fases RAD para los 3 equipos.
-- [Especificación Técnica y Acuerdos - Equipo 1 (Participantes).pdf](docs/Especificaci%C3%B3n%20T%C3%A9cnica%20y%20Acuerdos%20-%20Equipo%201%20(Participantes).pdf): Estructura oficial de `participantes`, acuerdos de integración con Equipos 2 y 3, política de bajas, requerimientos funcionales (`RF-01` a `RF-04`) y *Mock Data*.
-- [Parte 2: Diseño Técnico, Pantallas y Pruebas - Equipo 1.pdf](docs/Parte%202_%20Dise%C3%B1o%20T%C3%A9cnico,%20Pantallas%20y%20Pruebas%20-%20Equipo%201.pdf): Stack tecnológico RAD vs. producción, wireframes de pantallas y matriz de casos de prueba (`CP-01` a `CP-06`).
+- [Propuesta_Tecnica_RAD.md](docs/Propuesta_Tecnica_RAD.md): Parte 1 — Modelo de datos compartido, tablas puente, reglas de negocio, fases RAD y referencia visual general ([WhatsApp Image 2026-12-04 at 8.56.08 AM.jpeg](docs/WhatsApp%20Image%202026-12-04%20at%208.56.08%20AM.jpeg)).
+- [Especificacion_Tecnica_Equipo_1.md](docs/Especificacion_Tecnica_Equipo_1.md): Estructura oficial de `participantes`, acuerdos de integración con Equipos 2 y 3, política de bajas, requerimientos funcionales (`RF-01` a `RF-04`) y *Mock Data*.
+- [Parte_2_Diseno_Tecnico_Equipo_1.md](docs/Parte_2_Diseno_Tecnico_Equipo_1.md): Especificación v2 — Stack RAD vs. producción, modelo de datos (`ACTIVO` / `BAJA DEFINITIVA`, `fecha_baja`, `motivo_baja`), contrato de API, auditoría y 16 casos de prueba (`CP-01` a `CP-16`), con referencia visual en [Pantallas Módulo Participantes (1).pdf](docs/Pantallas%20M%C3%B3dulo%20Participantes%20(1).pdf).
 
 ### Prototipos (`prototipos/`)
 
