@@ -1,7 +1,6 @@
 <!--
-  modulos/equipo-1-participantes/index.html — Plantilla base del Módulo 1: Participantes (Equipo 1).
-  Basada en docs/Parte_2_Diseno_Tecnico_Equipo_1.md y docs/Pantallas Módulo Participantes (1).pdf.
-  El Equipo 1 puede tomar este archivo como base o sustituirlo por su implementación final.
+  modulos/equipo-1-participantes/index.html — Módulo 1: Gestión de Participantes (Equipo 1).
+  Integrado a la plantilla visual unificada (shared/styles.css) y al backend REST (/api/participantes).
 -->
 <!DOCTYPE html>
 <html lang="es">
@@ -10,6 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Módulo 1: Participantes — Feria Tecnológica</title>
   <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
@@ -67,8 +67,11 @@
       </nav>
 
       <div class="side-foot">
-        <strong>Equipo 1 · Fuente única</strong>
-        Administra <code>participantes</code> y expone consultas a los Equipos 2 y 3.
+        <div class="api-status">
+          <span class="status-dot" id="api-dot" aria-hidden="true"></span>
+          <span id="api-label">Comprobando API...</span>
+        </div>
+        <span id="api-detail">Backend Flask en puerto 5000</span>
       </div>
     </aside>
 
@@ -91,7 +94,7 @@
         </div>
 
         <div class="user-area">
-          <span class="env-badge">Equipo 1 · Plantilla Base</span>
+          <span class="env-badge">Equipo 1 · Participantes</span>
           <div class="avatar" aria-hidden="true">E1</div>
         </div>
       </header>
@@ -100,43 +103,49 @@
         <div class="page-head">
           <div>
             <h1>Gestión de Participantes</h1>
-            <p>Registro rápido con validación en vivo, directorio y control de bajas definitivas.</p>
+            <p>Registro rápido con validación en vivo, directorio, edición académica y control de bajas definitivas.</p>
           </div>
           <div class="counters" aria-label="Contadores de participantes">
-            <span class="pill">Total: 5</span>
-            <span class="pill activo">Activos: 4</span>
-            <span class="pill baja">Bajas: 1</span>
+            <span class="pill">Total: <span id="count-total">0</span></span>
+            <span class="pill activo">Activos: <span id="count-activos">0</span></span>
+            <span class="pill baja">Bajas: <span id="count-bajas">0</span></span>
           </div>
         </div>
 
-        <div class="base-notice">
-          <strong>Plantilla base para el Equipo 1:</strong> Estructura alineada a <code>Parte_2_Diseno_Tecnico_Equipo_1.md</code> y <code>Pantallas Módulo Participantes (1).pdf</code>. Pueden conectar este archivo a <code>/api/participantes</code> o sustituirlo por su propia interfaz.
+        <div class="api-offline-banner" id="api-offline-banner" role="alert" hidden>
+          <span><strong>Sin conexión con la API:</strong> inicia el servidor ejecutando <code>python backend/app.py</code> para consultar y guardar participantes.</span>
+          <button type="button" class="btn sm" id="btn-reintentar-api">Reintentar</button>
         </div>
 
         <!-- Pantalla 1: Registro rápido -->
         <section class="card" aria-labelledby="registro-title">
           <div class="card-title">
             <h2 id="registro-title">Registro rápido de participantes</h2>
-            <span class="pill">Pantalla 1</span>
+            <span class="pill">Alta de alumno</span>
           </div>
 
           <form id="form-registro" novalidate>
             <div class="form-grid">
               <div class="field span-2">
-                <label for="matricula">Matrícula * (PK · 8 dígitos)</label>
+                <label for="matricula">Matrícula * (8 dígitos numéricos)</label>
                 <input
                   id="matricula"
                   name="matricula"
                   type="text"
                   inputmode="numeric"
                   maxlength="8"
+                  autocomplete="off"
+                  class="input-upper"
                   placeholder="Ej. 20250110"
+                  aria-invalid="false"
+                  data-error="error-matricula"
                   required
                 >
                 <small>Se normaliza automáticamente a mayúsculas y se valida al escribir.</small>
+                <span id="error-matricula" class="field-error">Ingresa una matrícula válida de exactamente 8 dígitos numéricos.</span>
               </div>
 
-              <div class="alert-box span-2" id="alerta-matricula" hidden></div>
+              <div class="alert-box span-2" id="alerta-matricula" role="status" hidden></div>
 
               <div class="field span-2">
                 <label for="nombre_completo">Nombre completo *</label>
@@ -148,24 +157,28 @@
                   maxlength="100"
                   autocomplete="name"
                   placeholder="Nombre(s) y apellidos del alumno"
+                  aria-invalid="false"
+                  data-error="error-nombre"
                   required
                 >
+                <span id="error-nombre" class="field-error">El nombre completo debe tener entre 3 y 100 caracteres.</span>
               </div>
 
               <div class="field">
                 <label for="semestre">Semestre *</label>
-                <select id="semestre" name="semestre" required>
+                <select id="semestre" name="semestre" aria-invalid="false" data-error="error-semestre" required>
                   <option value="">Seleccionar (1° a 9°)</option>
-                  <option value="1">1°</option>
-                  <option value="2">2°</option>
-                  <option value="3">3°</option>
-                  <option value="4">4°</option>
-                  <option value="5">5°</option>
-                  <option value="6">6°</option>
-                  <option value="7">7°</option>
-                  <option value="8">8°</option>
-                  <option value="9">9°</option>
+                  <option value="1">1° Semestre</option>
+                  <option value="2">2° Semestre</option>
+                  <option value="3">3° Semestre</option>
+                  <option value="4">4° Semestre</option>
+                  <option value="5">5° Semestre</option>
+                  <option value="6">6° Semestre</option>
+                  <option value="7">7° Semestre</option>
+                  <option value="8">8° Semestre</option>
+                  <option value="9">9° Semestre</option>
                 </select>
+                <span id="error-semestre" class="field-error">Selecciona un semestre entre 1° y 9°.</span>
               </div>
 
               <div class="field">
@@ -174,16 +187,22 @@
                   id="grupo"
                   name="grupo"
                   type="text"
+                  minlength="1"
                   maxlength="5"
+                  autocomplete="off"
+                  class="input-upper"
                   placeholder="Ej. 301 o A"
+                  aria-invalid="false"
+                  data-error="error-grupo"
                   required
                 >
+                <span id="error-grupo" class="field-error">El grupo es obligatorio (1 a 5 caracteres).</span>
               </div>
             </div>
 
             <div class="actions" style="margin-block-start: 16px;">
-              <button type="reset" class="btn">Limpiar</button>
-              <button type="submit" class="btn primary" id="btn-confirmar">Confirmar inscripción</button>
+              <button type="reset" class="btn" id="btn-limpiar">Limpiar</button>
+              <button type="submit" class="btn primary" id="btn-confirmar" disabled>Confirmar inscripción</button>
             </div>
           </form>
         </section>
@@ -192,7 +211,7 @@
         <section class="card" aria-labelledby="directorio-title">
           <div class="card-title">
             <h2 id="directorio-title">Directorio de participantes</h2>
-            <span class="pill">Pantalla 2</span>
+            <span class="pill" id="directorio-count">Mostrando 0 alumnos</span>
           </div>
 
           <search class="filters-bar">
@@ -200,19 +219,19 @@
               type="search"
               class="search-input"
               id="buscar-participante"
-              placeholder="Buscar por matrícula, nombre o grupo..."
+              placeholder="Buscar por matrícula, nombre, semestre o grupo..."
               aria-label="Buscar participante"
             >
-            <select class="filter-select" id="filtro-estatus" aria-label="Filtrar por estatus">
-              <option value="TODOS">Todos los estatus</option>
-              <option value="ACTIVO">ACTIVO</option>
-              <option value="BAJA DEFINITIVA">BAJA DEFINITIVA</option>
-            </select>
+            <div class="filter-pills" role="group" aria-label="Filtrar por estatus">
+              <button type="button" class="filter-pill" data-estatus="TODOS" aria-pressed="true">Todos</button>
+              <button type="button" class="filter-pill" data-estatus="ACTIVO" aria-pressed="false">Activos</button>
+              <button type="button" class="filter-pill" data-estatus="BAJA DEFINITIVA" aria-pressed="false">Bajas</button>
+            </div>
           </search>
 
           <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="directorio-caption">
             <table>
-              <caption id="directorio-caption">Datos de ejemplo del lote inicial (Mock Data)</caption>
+              <caption id="directorio-caption">Listado oficial de participantes registrados en la Feria Tecnológica</caption>
               <thead>
                 <tr>
                   <th>Matrícula</th>
@@ -222,61 +241,9 @@
                   <th>Acción</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="directorio-tbody">
                 <tr>
-                  <th>20240101</th>
-                  <td data-label="Nombre">Ana Sofía Martínez López</td>
-                  <td data-label="Sem / Grupo">5° / 501</td>
-                  <td data-label="Estatus"><span class="pill activo">ACTIVO</span></td>
-                  <td data-label="Acción">
-                    <div class="actions">
-                      <button type="button" class="btn sm">Editar</button>
-                      <button type="button" class="btn sm danger btn-baja" data-matricula="20240101" data-nombre="Ana Sofía Martínez López" data-meta="5° / 501">Dar de baja</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>20240102</th>
-                  <td data-label="Nombre">Carlos Ramírez Soto</td>
-                  <td data-label="Sem / Grupo">3° / 302</td>
-                  <td data-label="Estatus"><span class="pill activo">ACTIVO</span></td>
-                  <td data-label="Acción">
-                    <div class="actions">
-                      <button type="button" class="btn sm">Editar</button>
-                      <button type="button" class="btn sm danger btn-baja" data-matricula="20240102" data-nombre="Carlos Ramírez Soto" data-meta="3° / 302">Dar de baja</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>20240115</th>
-                  <td data-label="Nombre">Diego Hernández Ruiz</td>
-                  <td data-label="Sem / Grupo">7° / 701</td>
-                  <td data-label="Estatus"><span class="pill activo">ACTIVO</span></td>
-                  <td data-label="Acción">
-                    <div class="actions">
-                      <button type="button" class="btn sm">Editar</button>
-                      <button type="button" class="btn sm danger btn-baja" data-matricula="20240115" data-nombre="Diego Hernández Ruiz" data-meta="7° / 701">Dar de baja</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>20240128</th>
-                  <td data-label="Nombre">Valeria Torres Vega</td>
-                  <td data-label="Sem / Grupo">5° / 501</td>
-                  <td data-label="Estatus"><span class="pill activo">ACTIVO</span></td>
-                  <td data-label="Acción">
-                    <div class="actions">
-                      <button type="button" class="btn sm">Editar</button>
-                      <button type="button" class="btn sm danger btn-baja" data-matricula="20240128" data-nombre="Valeria Torres Vega" data-meta="5° / 501">Dar de baja</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th>20240140</th>
-                  <td data-label="Nombre">Fernanda Morales Castillo</td>
-                  <td data-label="Sem / Grupo">7° / 701</td>
-                  <td data-label="Estatus"><span class="pill baja">BAJA DEFINITIVA</span></td>
-                  <td data-label="Acción"><span style="color: var(--muted);">Sin reingreso</span></td>
+                  <td colspan="5" class="empty-cell">Cargando participantes...</td>
                 </tr>
               </tbody>
             </table>
@@ -286,73 +253,110 @@
     </div>
   </div>
 
-  <!-- Modal nativo de confirmación de baja definitiva -->
-  <dialog id="modal-baja" aria-labelledby="modal-baja-titulo">
-    <h1 id="modal-baja-titulo">Dar de baja participante</h1>
-    <p id="modal-baja-detalle">Esta acción es irreversible: el alumno no podrá volver a inscribirse en esta edición.</p>
-    <form method="dialog" id="form-baja">
-      <div class="field">
-        <label for="motivo-baja">Motivo de la baja *</label>
-        <textarea id="motivo-baja" name="motivo_baja" placeholder="Escribe el motivo de la baja definitiva" required></textarea>
+  <!-- Modal nativo de edición de datos académicos -->
+  <dialog id="modal-editar" aria-labelledby="modal-editar-titulo">
+    <h1 id="modal-editar-titulo">Editar participante</h1>
+    <p>Actualiza los datos académicos. La matrícula permanece inmutable tras el registro.</p>
+    <form id="form-editar" novalidate>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="edit-matricula">Matrícula (inmutable)</label>
+          <input id="edit-matricula" type="text" class="input-upper" disabled aria-invalid="false">
+        </div>
+
+        <div class="field span-2">
+          <label for="edit-nombre">Nombre completo *</label>
+          <input
+            id="edit-nombre"
+            type="text"
+            minlength="3"
+            maxlength="100"
+            aria-invalid="false"
+            data-error="error-edit-nombre"
+            required
+            autofocus
+          >
+          <span id="error-edit-nombre" class="field-error">El nombre completo debe tener entre 3 y 100 caracteres.</span>
+        </div>
+
+        <div class="field">
+          <label for="edit-semestre">Semestre *</label>
+          <select id="edit-semestre" aria-invalid="false" data-error="error-edit-semestre" required>
+            <option value="">Seleccionar (1° a 9°)</option>
+            <option value="1">1° Semestre</option>
+            <option value="2">2° Semestre</option>
+            <option value="3">3° Semestre</option>
+            <option value="4">4° Semestre</option>
+            <option value="5">5° Semestre</option>
+            <option value="6">6° Semestre</option>
+            <option value="7">7° Semestre</option>
+            <option value="8">8° Semestre</option>
+            <option value="9">9° Semestre</option>
+          </select>
+          <span id="error-edit-semestre" class="field-error">Selecciona un semestre entre 1° y 9°.</span>
+        </div>
+
+        <div class="field">
+          <label for="edit-grupo">Grupo *</label>
+          <input
+            id="edit-grupo"
+            type="text"
+            minlength="1"
+            maxlength="5"
+            class="input-upper"
+            aria-invalid="false"
+            data-error="error-edit-grupo"
+            required
+          >
+          <span id="error-edit-grupo" class="field-error">El grupo es obligatorio (1 a 5 caracteres).</span>
+        </div>
       </div>
+
+      <div class="alert-box alert-box--danger" id="alerta-editar" style="margin-block-start: 14px;" hidden></div>
+
       <div class="actions" style="justify-content: flex-end; margin-block-start: 16px;">
-        <button type="submit" value="cancel" formnovalidate class="btn" autofocus>Cancelar</button>
-        <button type="submit" value="confirm" class="btn danger-solid">Confirmar baja definitiva</button>
+        <button type="button" class="btn" id="btn-cancelar-editar">Cancelar</button>
+        <button type="submit" class="btn primary" id="btn-guardar-editar">Guardar cambios</button>
       </div>
     </form>
   </dialog>
 
-  <script>
-    // Menú móvil
-    const sidebar = document.getElementById("sidebar");
-    const menuToggle = document.getElementById("menu-toggle");
-    const backdrop = document.getElementById("drawer-backdrop");
+  <!-- Modal nativo de confirmación de baja definitiva -->
+  <dialog id="modal-baja" aria-labelledby="modal-baja-titulo">
+    <h1 id="modal-baja-titulo">Dar de baja participante</h1>
+    <div class="modal-summary">
+      <strong id="modal-baja-nombre">—</strong>
+      <span id="modal-baja-detalle">—</span>
+    </div>
+    <p class="modal-warning">
+      <strong>Esta acción es irreversible:</strong> el alumno cambiará a estatus <strong>BAJA DEFINITIVA</strong> y no podrá volver a inscribirse en esta edición.
+    </p>
+    <form id="form-baja" novalidate>
+      <div class="field">
+        <label for="motivo-baja">Motivo de la baja *</label>
+        <textarea
+          id="motivo-baja"
+          name="motivo_baja"
+          placeholder="Escribe el motivo de la baja definitiva"
+          aria-invalid="false"
+          data-error="error-motivo-baja"
+          required
+        ></textarea>
+        <span id="error-motivo-baja" class="field-error">Debes capturar el motivo de la baja definitiva.</span>
+      </div>
 
-    function setDrawer(open) {
-      sidebar.classList.toggle("open", open);
-      backdrop.classList.toggle("open", open);
-      menuToggle.setAttribute("aria-expanded", String(open));
-    }
+      <div class="alert-box alert-box--danger" id="alerta-baja" style="margin-block-start: 12px;" hidden></div>
 
-    menuToggle.addEventListener("click", () => setDrawer(!sidebar.classList.contains("open")));
-    backdrop.addEventListener("click", () => setDrawer(false));
+      <div class="actions" style="justify-content: flex-end; margin-block-start: 16px;">
+        <button type="button" class="btn" id="btn-cancelar-baja" autofocus>Cancelar</button>
+        <button type="submit" class="btn danger-solid" id="btn-confirmar-baja" disabled>Confirmar baja definitiva</button>
+      </div>
+    </form>
+  </dialog>
 
-    // Demo de validación en vivo en matrícula (referencia visual de Pantalla 1)
-    const matriculaInput = document.getElementById("matricula");
-    const alertaMatricula = document.getElementById("alerta-matricula");
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notificaciones"></div>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
 
-    matriculaInput.addEventListener("input", () => {
-      const val = matriculaInput.value.toUpperCase().trim();
-      matriculaInput.value = val;
-      if (val === "20240140") {
-        alertaMatricula.textContent = "Reingreso bloqueado: la matrícula 20240140 pertenece a un alumno con BAJA DEFINITIVA y no puede volver a inscribirse en esta edición.";
-        alertaMatricula.hidden = false;
-      } else if (["20240101", "20240102", "20240115", "20240128"].includes(val)) {
-        alertaMatricula.textContent = "Esta matrícula ya está registrada como ACTIVA.";
-        alertaMatricula.hidden = false;
-      } else {
-        alertaMatricula.hidden = true;
-      }
-    });
-
-    // Modal nativo de baja definitiva (referencia visual de Pantalla 3)
-    const modalBaja = document.getElementById("modal-baja");
-    const modalTitulo = document.getElementById("modal-baja-titulo");
-    const modalDetalle = document.getElementById("modal-baja-detalle");
-    const motivoInput = document.getElementById("motivo-baja");
-
-    document.querySelectorAll(".btn-baja").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        modalTitulo.textContent = `Dar de baja a ${btn.dataset.nombre}`;
-        modalDetalle.textContent = `Matrícula ${btn.dataset.matricula} · ${btn.dataset.meta}. Esta acción es irreversible: el alumno no podrá volver a inscribirse en esta edición.`;
-        motivoInput.value = "";
-        modalBaja.showModal();
-      });
-    });
-
-    modalBaja.addEventListener("close", () => {
-      modalBaja.returnValue = "";
-    });
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>
