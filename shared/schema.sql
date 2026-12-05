@@ -10,7 +10,21 @@ CREATE TABLE IF NOT EXISTS participantes (
     nombre_completo VARCHAR(120) NOT NULL,
     semestre        INTEGER      NOT NULL CHECK (semestre BETWEEN 1 AND 9),
     grupo           VARCHAR(10)  NOT NULL,
-    estatus         VARCHAR(15)  NOT NULL DEFAULT 'ACTIVO' CHECK (estatus IN ('ACTIVO', 'DESHABILITADO'))
+    estatus         VARCHAR(15)  NOT NULL DEFAULT 'ACTIVO' CHECK (estatus IN ('ACTIVO', 'BAJA DEFINITIVA')),
+    fecha_baja      TEXT,
+    motivo_baja     TEXT
+);
+
+-- Auditoría de cambios del Módulo 1 (Equipo 1)
+CREATE TABLE IF NOT EXISTS participantes_auditoria (
+    id_auditoria   INTEGER     PRIMARY KEY AUTOINCREMENT,
+    matricula      VARCHAR(12) NOT NULL,
+    accion         VARCHAR(15) NOT NULL CHECK (accion IN ('ALTA', 'EDICION', 'BAJA')),
+    actor          TEXT        NOT NULL,
+    fecha_hora     TEXT        NOT NULL,
+    valor_anterior TEXT,
+    motivo         TEXT,
+    FOREIGN KEY (matricula) REFERENCES participantes(matricula)
 );
 
 -- Equipo 2: Módulo de Proyectos
