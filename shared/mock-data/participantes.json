@@ -1,0 +1,47 @@
+[
+  {
+    "matricula": "20240101",
+    "nombre_completo": "Ana Sofía Martínez López",
+    "semestre": 5,
+    "grupo": "501",
+    "estatus": "ACTIVO",
+    "fecha_baja": null,
+    "motivo_baja": null
+  },
+  {
+    "matricula": "20240102",
+    "nombre_completo": "Carlos Ramírez Soto",
+    "semestre": 3,
+    "grupo": "302",
+    "estatus": "ACTIVO",
+    "fecha_baja": null,
+    "motivo_baja": null
+  },
+  {
+    "matricula": "20240115",
+    "nombre_completo": "Diego Hernández Ruiz",
+    "semestre": 7,
+    "grupo": "701",
+    "estatus": "ACTIVO",
+    "fecha_baja": null,
+    "motivo_baja": null
+  },
+  {
+    "matricula": "20240128",
+    "nombre_completo": "Valeria Torres Vega",
+    "semestre": 5,
+    "grupo": "501",
+    "estatus": "ACTIVO",
+    "fecha_baja": null,
+    "motivo_baja": null
+  },
+  {
+    "matricula": "20240140",
+    "nombre_completo": "Fernanda Morales Castillo",
+    "semestre": 7,
+    "grupo": "701",
+    "estatus": "BAJA DEFINITIVA",
+    "fecha_baja": "2026-12-01T10:00:00+00:00",
+    "motivo_baja": "Retiro voluntario antes del evento"
+  }
+]
