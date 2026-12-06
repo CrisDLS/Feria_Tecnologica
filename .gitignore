@@ -36,3 +36,6 @@ env/
 *.sqlite
 *.db
 *.log
+
+# --- Respaldos locales de PDFs (versionados en Markdown en docs/) ---
+docs/archivo-pdf/
