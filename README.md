@@ -82,13 +82,13 @@ Feria_Tecnologica/
 ├── .gitignore                              # Reglas para ignorar archivos temporales, .venv/ y *.db
 ├── README.md                               # Documentación principal, problemática y mapa del proyecto
 ├── index.html                              # Menú principal que unifica los 3 módulos
-├── docs/                                   # Documentación técnica, transcripciones .md y referencias visuales
+├── docs/                                   # Documentación técnica (.md) y referencias visuales
 │   ├── Propuesta_Tecnica_RAD.md
 │   ├── Especificacion_Tecnica_Equipo_1.md
 │   ├── Parte_2_Diseno_Tecnico_Equipo_1.md
+│   ├── Especificacion_Tecnica_Equipo_3.md
 │   ├── Pantallas Módulo Participantes (1).pdf
-│   ├── Metodología RAD – Parte 2 Diseño Técnico, Interfaces y Pruebas (Equipo 1).pdf
-│   └── WhatsApp Image 2026-12-04 at 8.56.08 AM.jpeg
+│   └── Propuesta_Diseno_UI.jpeg
 ├── prototipos/                             # Maquetas HTML iniciales de referencia
 │   ├── portal_oficial_registro_de_participantes_feria_tecnol_gica.html
 │   └── feriatech_simulador.html
@@ -167,9 +167,10 @@ python backend/app.py
 
 ### Documentación (`docs/`)
 
-- [Propuesta_Tecnica_RAD.md](docs/Propuesta_Tecnica_RAD.md): Parte 1 — Modelo de datos compartido, tablas puente, reglas de negocio, fases RAD y referencia visual general ([WhatsApp Image 2026-12-04 at 8.56.08 AM.jpeg](docs/WhatsApp%20Image%202026-12-04%20at%208.56.08%20AM.jpeg)).
+- [Propuesta_Tecnica_RAD.md](docs/Propuesta_Tecnica_RAD.md): Parte 1 — Modelo de datos compartido, tablas puente, reglas de negocio, fases RAD y referencia visual general ([Propuesta_Diseno_UI.jpeg](docs/Propuesta_Diseno_UI.jpeg)).
 - [Especificacion_Tecnica_Equipo_1.md](docs/Especificacion_Tecnica_Equipo_1.md): Estructura oficial de `participantes`, acuerdos de integración con Equipos 2 y 3, política de bajas, requerimientos funcionales (`RF-01` a `RF-04`) y *Mock Data*.
 - [Parte_2_Diseno_Tecnico_Equipo_1.md](docs/Parte_2_Diseno_Tecnico_Equipo_1.md): Especificación v2 — Stack RAD vs. producción, modelo de datos (`ACTIVO` / `BAJA DEFINITIVA`, `fecha_baja`, `motivo_baja`), contrato de API, auditoría y 16 casos de prueba (`CP-01` a `CP-16`), con referencia visual en [Pantallas Módulo Participantes (1).pdf](docs/Pantallas%20M%C3%B3dulo%20Participantes%20(1).pdf).
+- [Especificacion_Tecnica_Equipo_3.md](docs/Especificacion_Tecnica_Equipo_3.md): Especificación técnica, diseño de interfaces, contrato de endpoints y casos de prueba (`CP-01` a `CP-14`) del Módulo 3 (Evaluaciones y Resultados).
 
 ### Prototipos (`prototipos/`)
 
