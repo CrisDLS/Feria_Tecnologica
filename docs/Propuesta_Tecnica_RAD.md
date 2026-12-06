@@ -59,4 +59,4 @@ La ejecución del proyecto se organiza en cuatro fases iterativas y cortas propi
 
 ## 4. Referencia Visual de Interfaz (Propuesta General)
 
-Como referencia visual para el estilo y distribución de pantallas del proyecto, se cuenta con la propuesta de interfaz en [WhatsApp Image 2026-12-04 at 8.56.08 AM.jpeg](./WhatsApp%20Image%202026-12-04%20at%208.56.08%20AM.jpeg), la cual ilustra la línea gráfica general (barra lateral oscura, tarjetas de resumen, tablas de consulta, modales de confirmación y reportes).
+Como referencia visual para el estilo y distribución de pantallas del proyecto, se cuenta con la propuesta de interfaz en [Propuesta_Diseno_UI.jpeg](./Propuesta_Diseno_UI.jpeg), la cual ilustra la línea gráfica general (barra lateral oscura, tarjetas de resumen, tablas de consulta, modales de confirmación y reportes).
