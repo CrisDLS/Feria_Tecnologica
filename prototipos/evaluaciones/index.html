@@ -1,0 +1,199 @@
+<!--
+  prototipos/evaluaciones/index.html — Módulo de Evaluaciones y Resultados.
+  Alineado al sistema de diseño compartido (../../shared/styles.css) y a docs/Especificacion_Tecnica_Equipo_3.md.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 3: Evaluaciones y Resultados — Feria Tecnológica</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <div class="app">
+    <aside class="side" id="sidebar" aria-label="Barra lateral de módulos">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/>
+          </svg>
+        </div>
+        <div>
+          <strong>Feria Tecnológica</strong>
+          <small>Módulo 3 · Evaluaciones</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <div class="nav-label">Menú Principal</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="../../index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+              </span>
+              Inicio
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../../modulos/equipo-1-participantes/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              Participantes
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="../../modulos/equipo-2-proyectos/index.html">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </span>
+              Proyectos
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="index.html" aria-current="page">
+              <span class="nav-ico" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              </span>
+              Evaluaciones y Resultados
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="side-foot">
+        <div class="api-status">
+          <span class="status-dot" id="api-dot" aria-hidden="true"></span>
+          <span id="api-label">Comprobando API...</span>
+        </div>
+        <span id="api-detail"><code>evaluadores</code> y <code>evaluaciones</code></span>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <div class="top-left">
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="crumb">FeriaTech <span aria-hidden="true">/</span> <b>Evaluaciones y Resultados</b></div>
+        </div>
+
+        <div class="user-area">
+          <span class="env-badge" id="mode-badge">Modo local</span>
+          <div class="avatar" aria-hidden="true">EV</div>
+          <div class="user-info">
+            <b>Evaluaciones</b>
+            <small>Módulo de Evaluaciones</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Evaluaciones y Resultados</h1>
+            <p>Registro de evaluadores, captura de calificaciones (0.0 a 100.0), tablero de resultados y constancias.</p>
+          </div>
+          <div class="actions no-print">
+            <button type="button" class="btn sm" id="btn-export-csv">Exportar CSV</button>
+            <button type="button" class="btn sm primary" id="btn-export-pdf">Imprimir / PDF</button>
+            <button type="button" class="btn sm" id="btn-reset-demo">Restaurar datos</button>
+          </div>
+        </div>
+
+        <div class="base-notice no-print">
+          <strong>Módulo de Evaluaciones:</strong> Conectado al contrato compartido <code>/api/evaluadores</code>, <code>/api/evaluaciones</code>, <code>/api/resultados</code> y consulta de constancias <code>GET /api/participantes/{matricula}</code> (solo <code>ACTIVO</code>; <code>409</code> si tiene <code>BAJA DEFINITIVA</code>).
+        </div>
+
+        <!-- KPIs de resumen -->
+        <section aria-label="Resumen de evaluaciones" id="kpi-section"></section>
+
+        <!-- Sub-navegación de pantallas E3-01 a E3-05 dentro del módulo -->
+        <nav class="module-tabs no-print" aria-label="Vistas del Módulo de Evaluaciones" id="module-tabs">
+          <button type="button" class="btn primary" data-tab="general">Captura y Tablero (E3-02 / E3-03)</button>
+          <button type="button" class="btn" data-tab="evaluadores">Evaluadores (E3-01)</button>
+          <button type="button" class="btn" data-tab="resultados">Ranking y Reportes (E3-03)</button>
+          <button type="button" class="btn" data-tab="avance">Avance de Evaluación (E3-05)</button>
+        </nav>
+
+        <!-- Contenido dinámico de la vista activa -->
+        <div id="app-view" style="display: grid; gap: 24px;" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal 1: Editar / Registrar Evaluador (E3-01) -->
+  <dialog id="dialog-evaluador" aria-labelledby="dialog-eval-title">
+    <form id="form-evaluador-modal" method="dialog">
+      <h1 id="dialog-eval-title">Editar evaluador</h1>
+      <p id="dialog-eval-sub">Actualiza los datos del juez respetando el catálogo cerrado.</p>
+
+      <input type="hidden" id="eval-modal-id">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="eval-modal-nombre">Nombre completo *</label>
+          <input id="eval-modal-nombre" type="text" maxlength="120" placeholder="Ej. Dra. Elena Soto" required>
+        </div>
+
+        <div class="field span-2">
+          <label for="eval-modal-especialidad">Especialidad *</label>
+          <select id="eval-modal-especialidad" required></select>
+        </div>
+      </div>
+
+      <div class="actions" style="justify-content: flex-end; margin-block-start: 18px;">
+        <button type="button" class="btn" id="btn-cancel-eval">Cancelar</button>
+        <button type="submit" class="btn primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal 2: Confirmación de baja lógica / reactivación (RN-E1 / CP-09) -->
+  <dialog id="dialog-confirm-baja" aria-labelledby="confirm-title">
+    <h1 id="confirm-title">Confirmar baja lógica</h1>
+    <p id="confirm-message"></p>
+    <div class="actions" style="justify-content: flex-end; margin-block-start: 16px;">
+      <button type="button" class="btn" id="btn-cancel-confirm">Cancelar</button>
+      <button type="button" class="btn danger-solid" id="btn-accept-confirm">Confirmar baja</button>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Detalle de proyecto, evaluaciones individuales e integrantes (E3-04) -->
+  <dialog id="dialog-detalle" aria-labelledby="detalle-title" style="inline-size: min(740px, calc(100dvw - 28px));">
+    <div class="card-title">
+      <div>
+        <h1 id="detalle-title" style="margin: 0 0 4px;">Detalle del proyecto</h1>
+        <p id="detalle-sub" style="margin: 0;"></p>
+      </div>
+      <button type="button" class="btn sm no-print" id="btn-close-detalle">Cerrar</button>
+    </div>
+    <div id="detalle-body" style="display: grid; gap: 16px;"></div>
+  </dialog>
+
+  <!-- Modal 4: Constancia imprimible (Contrato de Participantes) -->
+  <dialog id="dialog-constancia" aria-labelledby="constancia-title" style="inline-size: min(620px, calc(100dvw - 28px));">
+    <div id="constancia-body"></div>
+    <div class="actions no-print" style="justify-content: flex-end; margin-block-start: 16px;">
+      <button type="button" class="btn" id="btn-close-constancia">Cerrar</button>
+      <button type="button" class="btn primary" id="btn-print-constancia">Imprimir / Guardar PDF</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
